@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>" />
+
+  <title>Fly-AutoDj — Free Online Radio Automation | Hugging Face + Zeno.fm</title>
+  <meta name="description" content="Generate free internet radio automation code for Hugging Face Spaces and Zeno.fm. No coding skills needed. Set up 24/7 online radio with crossfade, playlist scheduling, and loudness normalization — completely free." />
+  <meta name="keywords" content="internet radio automation, free online radio, free cloud radio automation, zeno.fm automation, hugging face radio, 24/7 radio stream, radio playlist generator, icecast stream automation, free radio station setup, online radio without server, autodj alternative, radio automation software free, internet radio code generator, crossfade radio stream, bangla radio online, hindi radio automation" />
+  <meta name="author" content="Jannatun Naeem Tushar" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://flyautodj.vercel.app/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://flyautodj.vercel.app/" />
+  <meta property="og:title" content="Fly-AutoDj — Free Internet Radio Automation" />
+  <meta property="og:description" content="No-code tool to generate 24/7 internet radio automation using Hugging Face and Zeno.fm. Custom playlist patterns, crossfade, loudness normalization — all free." />
+  <meta property="og:image" content="https://flyautodj.vercel.app/og-image.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fly-AutoDj — Free Internet Radio Automation" />
+  <meta name="twitter:description" content="Generate free 24/7 internet radio automation code. No programming needed. Works with Zeno.fm and Hugging Face Spaces." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Fly-AutoDj — Free Internet Radio Automation",
+    "url": "https://flyautodj.vercel.app/",
+    "description": "A free no-code tool to generate Dockerfile and Python automation code for running a 24/7 internet radio station using Hugging Face Spaces and Zeno.fm. Features include time-based playlist scheduling, crossfade, loudness normalization, and Google Drive song library support.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "keywords": "internet radio automation, free online radio, free cloud radio automation, zeno.fm, hugging face, 24/7 radio, crossfade, playlist scheduler",
+    "inLanguage": ["en", "bn"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Central design tokens
+    ============================================================ */
+    :root {
+      --bg:        #0a0a0f;
+      --surface:   #12121a;
+      --surface2:  #1a1a26;
+      --border:    #2a2a40;
+      --accent:    #ff4d6d;
+      --accent2:   #ffd166;
+      --accent3:   #06d6a0;
+      --text:      #e8e8f0;
+      --muted:     #7a7a9a;
+      --radius:    10px;
+      --font-head: 'Syne', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --font-bn:   'Hind Siliguri', sans-serif;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       ANIMATED BACKGROUND GRID
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       LAYOUT WRAPPER
+    ============================================================ */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header {
+      padding: 48px 0 32px;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 50%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       LANGUAGE TOGGLE
+    ============================================================ */
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .lang-btn {
+      padding: 8px 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ============================================================
+       SECTION HEADERS
+    ============================================================ */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ============================================================
+       CARD COMPONENT
+    ============================================================ */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: #3a3a55; }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent2);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title .icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       FORM ELEMENTS
+    ============================================================ */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    label .required { color: var(--accent); margin-left: 2px; }
+
+    label .hint {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #555570;
+      margin-top: 2px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.12);
+    }
+
+    input::placeholder, textarea::placeholder { color: #444460; }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    /* ============================================================
+       CATEGORIES BUILDER (Dynamic rows)
+    ============================================================ */
+    .cat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 10px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+    .cat-row input { margin: 0; }
+
+    .btn-icon {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 18px;
+      height: 40px;
+      width: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-add {
+      background: transparent;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 8px 16px;
+      width: 100%;
+      margin-top: 4px;
+      transition: all 0.15s;
+    }
+
+    .btn-add:hover { border-color: var(--accent3); color: var(--accent3); }
+
+    /* ============================================================
+       SEGMENTS BUILDER
+    ============================================================ */
+    .segment-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 14px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .segment-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .segment-title {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent3);
+    }
+
+    .seg-time-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pattern-hint {
+      font-size: 10px;
+      color: #555570;
+      margin-bottom: 6px;
+    }
+
+    /* ============================================================
+       GENERATE BUTTON
+    ============================================================ */
+    .btn-generate {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--accent), #c9184a);
+      border: none;
+      border-radius: var(--radius);
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin: 32px 0;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(255, 77, 109, 0.35);
+    }
+
+    .btn-generate:active { transform: translateY(0); }
+
+    /* ============================================================
+       OUTPUT CODE BLOCKS
+    ============================================================ */
+    .output-section { display: none; }
+    .output-section.visible { display: block; }
+
+    .code-block-wrapper {
+      background: #08080e;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-filename {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+
+    .btn-copy {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      transition: all 0.15s;
+    }
+
+    .btn-copy:hover { border-color: var(--accent3); color: var(--accent3); }
+    .btn-copy.copied { border-color: var(--accent3); color: var(--accent3); }
+
+    pre {
+      padding: 22px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.8;
+      color: #c8c8e8;
+      white-space: pre;
+    }
+
+    /* syntax-like coloring for comments */
+    pre .cm { color: #555570; font-style: italic; }
+    pre .kw { color: var(--accent); }
+    pre .st { color: var(--accent3); }
+    pre .nm { color: var(--accent2); }
+
+    /* ============================================================
+       USER MANUAL SECTION
+    ============================================================ */
+    .manual-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .manual-tab {
+      padding: 10px 24px;
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.2s;
+    }
+
+    .manual-tab.active {
+      color: var(--accent2);
+      border-bottom-color: var(--accent2);
+    }
+
+    .manual-content { display: none; }
+    .manual-content.active { display: block; }
+
+    /* Step styling inside manual */
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .step-body h3 {
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .step-body p, .step-body li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .step-body ul { padding-left: 18px; }
+
+    .step-body .inline-code {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent2);
+    }
+
+    .step-body a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent);
+    }
+
+    /* Bengali font override */
+    .lang-bn, .lang-bn * { font-family: var(--font-bn) !important; }
+    .lang-bn .step-body p,
+    .lang-bn .step-body li { font-size: 14px; }
+    .lang-bn .step-body .inline-code { font-family: var(--font-mono) !important; }
+
+    /* ============================================================
+       NOTICE BOX
+    ============================================================ */
+    .notice {
+      background: rgba(6, 214, 160, 0.07);
+      border: 1px solid rgba(6, 214, 160, 0.25);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 12px;
+      color: var(--accent3);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .notice strong { font-weight: 700; }
+
+    .warning {
+      background: rgba(255, 209, 102, 0.07);
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      color: var(--accent2);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #33334a;
+      font-size: 11px;
+      border-top: 1px solid var(--border);
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 600px) {
+      .cat-row { grid-template-columns: 1fr auto; }
+      .cat-row input:last-of-type { grid-column: 1; }
+      .seg-time-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <header>
+    <div class="logo-badge">🎙 Fly-AutoDj</div>
+    <h1>Internet Radio<br>Automation Generator</h1>
+    <p class="subtitle">
+      No coding skills needed. Fill in the form below — get a ready-to-run
+      <strong>Dockerfile</strong> and <strong>main.py</strong> for your
+      24/7 online radio station on Hugging Face + Zeno.fm.
+    </p>
+
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setManualLang('en', this)">English</button>
+      <button class="lang-btn" onclick="setManualLang('bn', this)">বাংলা</button>
+    </div>
+  </header>
+
+  <div class="section-label">01 — Station Identity</div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📻</span> Radio Station Info</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Station Name <span class="required">*</span>
+          <span class="hint">Shown in console logs and metadata</span>
+        </label>
+        <input type="text" id="station_name" placeholder="e.g. Radio Vivid Voice" />
+      </div>
+      <div class="form-group">
+        <label>Timezone <span class="required">*</span>
+          <span class="hint">UTC offset for segment scheduling</span>
+        </label>
+        <select id="timezone">
+          <option value="6">UTC+6 — Bangladesh / Dhaka</option>
+          <option value="5.5">UTC+5:30 — India / Kolkata</option>
+          <option value="5">UTC+5 — Pakistan / Karachi</option>
+          <option value="0">UTC+0 — London (GMT)</option>
+          <option value="1">UTC+1 — Paris, Berlin</option>
+          <option value="-5">UTC-5 — New York (EST)</option>
+          <option value="-8">UTC-8 — Los Angeles (PST)</option>
+          <option value="8">UTC+8 — Beijing, Singapore</option>
+          <option value="9">UTC+9 — Tokyo</option>
+          <option value="3">UTC+3 — Moscow, Riyadh</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">02 — Stream Server (Zeno.fm)</div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔗</span> Icecast Connection</div>
+    <div class="notice">
+      Find these values in your Zeno.fm dashboard → <strong>Station Settings → Stream Details</strong>.
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Stream Server <span class="required">*</span>
+          <span class="hint">e.g. link.zeno.fm</span>
+        </label>
+        <input type="text" id="stream_server" placeholder="link.zeno.fm" value="link.zeno.fm" />
+      </div>
+      <div class="form-group">
+        <label>Stream Port <span class="required">*</span>
+          <span class="hint">Usually 80</span>
+        </label>
+        <input type="text" id="stream_port" placeholder="80" value="80" />
+      </div>
+      <div class="form-group">
+        <label>Stream User
+          <span class="hint">Usually "source"</span>
+        </label>
+        <input type="text" id="stream_user" placeholder="source" value="source" />
+      </div>
+      <div class="form-group">
+        <label>Stream Password <span class="required">*</span>
+          <span class="hint">Source password from Zeno.fm</span>
+        </label>
+        <input type="text" id="stream_password" placeholder="YourSourcePassword" />
+      </div>
+      <div class="form-group full">
+        <label>Mount Point <span class="required">*</span>
+          <span class="hint">The unique stream ID from Zeno.fm (no slash needed)</span>
+        </label>
+        <input type="text" id="mount_point" placeholder="xuin6ocdc2juv" />
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">03 — Song Libraries (Google Drive)</div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🗂</span> Music Categories</div>
+    <div class="notice">
+      Each category is a <strong>.zip file uploaded to Google Drive</strong> (shared as "Anyone with the link").
+      The Drive File ID is the long string in the shareable link:<br>
+      <code style="color:var(--accent2);font-size:11px;">https://drive.google.com/file/d/<strong>THIS_PART</strong>/view?usp=sharing</code>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:8px;">
+      <label style="margin:0;">Category Key <span class="hint">No spaces, use underscore</span></label>
+      <label style="margin:0;">Google Drive File ID <span class="hint">Paste the ID here</span></label>
+      <div style="width:40px;"></div>
+    </div>
+
+    <div id="categories-container">
+      </div>
+    <button class="btn-add" onclick="addCategoryRow()">+ Add Another Category</button>
+  </div>
+
+  <div class="section-label">04 — Time Segments & Playlist Patterns</div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🕐</span> Broadcast Segments</div>
+    <div class="notice">
+      Add <strong>any number of segments</strong>. Each segment has a start hour, an end hour,
+      and a playlist pattern. Hours use 24-hour format (0–23). Segments can cross midnight
+      (e.g. start 22, end 2). All 24 hours must be covered — the coverage checker below
+      updates in real-time.<br>
+      Pattern: comma-separated category keys from Section 03 —
+      <em><code style="color:var(--accent2);font-size:11px;">bangla, bangla, hindi, jingles</code></em>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+                  color:var(--muted);margin-bottom:10px;">24-Hour Coverage Map</div>
+      <div id="coverage-grid" style="display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin-bottom:8px;"></div>
+      <div style="display:flex;gap:16px;font-size:10px;color:var(--muted);">
+        <span><span style="display:inline-block;width:10px;height:10px;background:var(--accent3);border-radius:2px;margin-right:4px;"></span>Covered</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#222235;border:1px solid var(--border);border-radius:2px;margin-right:4px;"></span>Gap (uncovered)</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;margin-right:4px;"></span>Overlap</span>
+      </div>
+      <div id="coverage-status" style="margin-top:8px;font-size:11px;"></div>
+    </div>
+
+    <div id="segments-container">
+      </div>
+    <button class="btn-add" onclick="addSegmentBlock()">+ Add Time Segment</button>
+  </div>
+
+  <div class="section-label">05 — Audio Settings</div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🎚</span> Crossfade & Quality</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Crossfade Duration (seconds)
+          <span class="hint">Smooth blend between songs. 2 is recommended.</span>
+        </label>
+        <input type="number" id="crossfade" value="2" min="0" max="10" />
+      </div>
+      <div class="form-group">
+        <label>Bitrate (kbps)
+          <span class="hint">Stream quality. 128 is standard.</span>
+        </label>
+        <select id="bitrate">
+          <option value="64">64 kbps — Low bandwidth</option>
+          <option value="96">96 kbps — Medium</option>
+          <option value="128" selected>128 kbps — Standard ✓</option>
+          <option value="192">192 kbps — High quality</option>
+          <option value="320">320 kbps — Studio</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-generate" onclick="generateCode()">
+    ⚡ Generate Dockerfile &amp; main.py
+  </button>
+
+  <div class="output-section" id="output-section">
+
+    <div class="section-label">Generated Code</div>
+
+    <div class="notice">
+      ✅ Your code is ready. Copy each file and paste it into your Hugging Face Space.
+      See the <strong>User Manual</strong> below for step-by-step instructions.
+    </div>
+
+    <div class="code-block-wrapper">
+      <div class="code-block-header">
+        <span class="code-filename">Dockerfile</span>
+        <button class="btn-copy" onclick="copyCode('dockerfile-output', this)">COPY</button>
+      </div>
+      <pre id="dockerfile-output"></pre>
+    </div>
+
+    <div class="code-block-wrapper">
+      <div class="code-block-header">
+        <span class="code-filename">main.py</span>
+        <button class="btn-copy" onclick="copyCode('mainpy-output', this)">COPY</button>
+      </div>
+      <pre id="mainpy-output"></pre>
+    </div>
+
+  </div>
+
+  <div class="section-label" style="margin-top:60px;">User Manual</div>
+
+  <div class="card">
+    <div class="manual-tabs">
+      <button class="manual-tab active" onclick="switchManualTab('en')">🇬🇧 English Guide</button>
+      <button class="manual-tab" onclick="switchManualTab('bn')">🇧🇩 বাংলা গাইড</button>
+    </div>
+
+    <div class="manual-content active" id="manual-en">
+
+      <div class="notice">
+        <strong>What this tool does:</strong> It generates two files — <code style="color:var(--accent2)">Dockerfile</code>
+        and <code style="color:var(--accent2)">main.py</code> — that you upload to a free Hugging Face Space.
+        The Space then acts as a 24/7 automation server that streams your music to Zeno.fm.
+        No monthly fees. No server costs.
+      </div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Prepare Your Music on Google Drive</h3>
+          <ul>
+            <li>Organise your MP3 songs into folders by category (e.g. bangla, hindi, english).</li>
+            <li>Select all songs in one category → right-click → <strong>Compress to .zip</strong>.</li>
+            <li>Upload each .zip file to <a href="https://drive.google.com" target="_blank">Google Drive</a>.</li>
+            <li>Right-click each uploaded .zip → <strong>Share</strong> → change access to <strong>"Anyone with the link"</strong>.</li>
+            <li>Copy the File ID from the shareable link. It looks like:
+              <br><span class="inline-code">https://drive.google.com/file/d/<strong>1jzMA89t34xRHW...</strong>/view</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Get Your Zeno.fm Stream Details</h3>
+          <ul>
+            <li>Log in to <a href="https://zeno.fm" target="_blank">Zeno.fm</a> and open your station's dashboard.</li>
+            <li>Go to <strong>Station Settings → Stream Details</strong>.</li>
+            <li>Note down: <span class="inline-code">Stream Server</span>, <span class="inline-code">Port</span>,
+              <span class="inline-code">Source Password</span>, and <span class="inline-code">Mount Point</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Fill in the Form &amp; Generate Code</h3>
+          <ul>
+            <li>Enter all your station details in the form above.</li>
+            <li>Add one row per music category with its Drive File ID.</li>
+            <li>Set your time segments and playlist patterns (order of categories).</li>
+            <li>Click <strong>⚡ Generate Dockerfile &amp; main.py</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Create a Hugging Face Space</h3>
+          <ul>
+            <li>Go to <a href="https://huggingface.co" target="_blank">huggingface.co</a> and create a free account (or log in).</li>
+            <li>Click your profile icon → <strong>New Space</strong>.</li>
+            <li>Give it a name (e.g. <span class="inline-code">my-radio</span>).</li>
+            <li>Under <strong>Space SDK</strong>, select <strong>Docker</strong>.</li>
+            <li>Set visibility to <strong>Public</strong> (required for free tier).</li>
+            <li>Click <strong>Create Space</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Upload Your Files to the Space</h3>
+          <ul>
+            <li>Inside your new Space, click <strong>Files</strong> tab → <strong>Add file → Create a new file</strong>.</li>
+            <li>Name the file <span class="inline-code">Dockerfile</span> (no extension) and paste the generated Dockerfile code.</li>
+            <li>Click <strong>Commit changes</strong>.</li>
+            <li>Repeat for <span class="inline-code">main.py</span> — create a new file, paste the main.py code, commit.</li>
+            <li>Alternatively, use the <strong>Upload files</strong> button if you saved them locally.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>Watch It Start</h3>
+          <ul>
+            <li>After committing both files, Hugging Face will automatically build and run the Space.</li>
+            <li>The <strong>Build</strong> log will show download progress for your music zips.</li>
+            <li>Once running, your Zeno.fm station will go <strong>Live</strong> — the AutoDJ will stop and streaming will begin.</li>
+            <li>The Space URL (e.g. <span class="inline-code">https://your-name-my-radio.hf.space</span>) will show "Running".</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <h3>Keep the Space Awake with UptimeRobot</h3>
+          <ul>
+            <li>Free Hugging Face Spaces sleep after ~48 hours without traffic, which stops your radio.</li>
+            <li>Go to <a href="https://uptimerobot.com" target="_blank">UptimeRobot.com</a> and create a free account.</li>
+            <li>Add a new monitor: type <strong>HTTP(S)</strong>, URL = your Space URL, interval = <strong>5 minutes</strong>.</li>
+            <li>This sends a ping every 5 minutes, keeping your Space (and radio) alive 24/7.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notice warning">
+        <strong>⚠️ Important:</strong> Your source password is embedded in the generated code.
+        Do not share your <span class="inline-code">main.py</span> publicly or make the Space private
+        if you are concerned about password exposure. Zeno.fm source passwords only allow streaming —
+        they cannot be used to access your account.
+      </div>
+
+    </div><div class="manual-content" id="manual-bn">
+      <div class="lang-bn">
+
+        <div class="notice">
+          <strong>এই টুলটি কী করে:</strong> এটি দুটি ফাইল তৈরি করে —
+          <code style="color:var(--accent2);font-family:var(--font-mono)!important">Dockerfile</code> এবং
+          <code style="color:var(--accent2);font-family:var(--font-mono)!important">main.py</code> —
+          যা আপনি Hugging Face Space-এ আপলোড করবেন। সেই Space-টি ২৪/৭ অটোমেশন সার্ভার হিসেবে কাজ করবে
+          এবং আপনার গান Zeno.fm-এ স্ট্রিম করবে। কোনো মাসিক ফি নেই। কোনো সার্ভার খরচ নেই।
+        </div>
+
+        <div class="step">
+          <div class="step-num">১</div>
+          <div class="step-body">
+            <h3>Google Drive-এ গান প্রস্তুত করুন</h3>
+            <ul>
+              <li>আপনার MP3 গানগুলোকে ক্যাটাগরি অনুযায়ী আলাদা ফোল্ডারে সাজান (যেমন: bangla, hindi, english)।</li>
+              <li>এক ক্যাটাগরির সব গান সিলেক্ট করুন → রাইট ক্লিক করুন → <strong>Compress to .zip</strong> বা আপনার zip সফটওয়্যার ব্যবহার করে zip করুন।</li>
+              <li>প্রতিটি .zip ফাইল <a href="https://drive.google.com" target="_blank">Google Drive</a>-এ আপলোড করুন।</li>
+              <li>আপলোড করা প্রতিটি .zip-এ রাইট ক্লিক করুন → <strong>Share (শেয়ার)</strong> → অ্যাক্সেস পরিবর্তন করুন <strong>"Anyone with the link"</strong>-এ।</li>
+              <li>শেয়ারযোগ্য লিংক থেকে File ID kopi করুন। এটি দেখতে এরকম:
+                <br><span class="inline-code" style="font-family:var(--font-mono)!important">https://drive.google.com/file/d/<strong>1jzMA89t34xRHW...</strong>/view</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">২</div>
+          <div class="step-body">
+            <h3>Zeno.fm থেকে Stream তথ্য সংগ্রহ করুন</h3>
+            <ul>
+              <li><a href="https://zeno.fm" target="_blank">Zeno.fm</a>-এ লগ ইন করুন এবং আপনার স্টেশনের ড্যাশবোর্ডে যান।</li>
+              <li><strong>Station Settings → Stream Details</strong>-এ যান।</li>
+              <li>নিচের তথ্যগুলো নোট করুন: <span class="inline-code" style="font-family:var(--font-mono)!important">Stream Server</span>,
+                <span class="inline-code" style="font-family:var(--font-mono)!important">Port</span>,
+                <span class="inline-code" style="font-family:var(--font-mono)!important">Source Password</span>, এবং
+                <span class="inline-code" style="font-family:var(--font-mono)!important">Mount Point</span>।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">৩</div>
+          <div class="step-body">
+            <h3>ফর্ম পূরণ করুন এবং কোড জেনারেট করুন</h3>
+            <ul>
+              <li>উপরের ফর্মে আপনার সব স্টেশনের তথ্য দিন।</li>
+              <li>প্রতিটি মিউজিক ক্যাটাগরির জন্য একটি করে রো যোগ করুন এবং Drive File ID দিন।</li>
+              <li>আপনার সময়-ভিত্তিক সেগমেন্ট এবং প্লেলিস্ট প্যাটার্ন (ক্যাটাগরির ক্রম) সেট করুন।</li>
+              <li><strong>⚡ Generate Dockerfile &amp; main.py</strong> বাটনে ক্লিক করুন।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">৪</div>
+          <div class="step-body">
+            <h3>Hugging Face Space তৈরি করুন</h3>
+            <ul>
+              <li><a href="https://huggingface.co" target="_blank">huggingface.co</a>-তে যান এবং বিনামূল্যে অ্যাকাউন্ট খুলুন (বা লগ ইন করুন)।</li>
+              <li>প্রোফাইল আইকনে ক্লিক করুন → <strong>New Space</strong>।</li>
+              <li>একটি নাম দিন (যেমন: <span class="inline-code" style="font-family:var(--font-mono)!important">my-radio</span>)।</li>
+              <li><strong>Space SDK</strong>-এর নিচে <strong>Docker</strong> সিলেক্ট করুন।</li>
+              <li>Visibility <strong>Public</strong> রাখুন (ফ্রি টায়ারের জন্য প্রয়োজনীয়)।</li>
+              <li><strong>Create Space</strong> বাটনে ক্লিক করুন।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">৫</div>
+          <div class="step-body">
+            <h3>Space-এ ফাইল আপলোড করুন</h3>
+            <ul>
+              <li>নতুন Space-এর ভেতরে <strong>Files</strong> ট্যাবে ক্লিক করুন → <strong>Add file → Create a new file</strong>।</li>
+              <li>ফাইলের নাম দিন <span class="inline-code" style="font-family:var(--font-mono)!important">Dockerfile</span> (কোনো এক্সটেনশন নেই) এবং জেনারেট করা Dockerfile কোড পেস্ট করুন।</li>
+              <li><strong>Commit changes</strong> বাটনে ক্লিক করুন।</li>
+              <li>একইভাবে <span class="inline-code" style="font-family:var(--font-mono)!important">main.py</span> ফাইল তৈরি করুন, main.py কোড পেস্ট করুন, এবং কমিট করুন।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">৬</div>
+          <div class="step-body">
+            <h3>রেডিও চালু দেখুন</h3>
+            <ul>
+              <li>দুটো ফাইল কমিট করার পর Hugging Face স্বয়ংক্রিয়ভাবে Space বিল্ড করবে এবং চালু করবে।</li>
+              <li><strong>Build</strong> লগে আপনার গানের zip ডাউনলোডের অগ্রগতি দেখতে পাবেন।</li>
+              <li>চালু হলে, Zeno.fm স্টেশন <strong>Live</strong> হয়ে যাবে — AutoDJ বন্ধ হবে এবং স্ট্রিমিং শুরু হবে।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">৭</div>
+          <div class="step-body">
+            <h3>UptimeRobot দিয়ে Space জাগিয়ে রাখুন</h3>
+            <ul>
+              <li>ফ্রি Hugging Face Space ~৪৮ ঘণ্টা ট্র্যাফিক না পেলে ঘুমিয়ে পড়ে, যা রেডিও বন্ধ করে দেয়।</li>
+              <li><a href="https://uptimerobot.com" target="_blank">UptimeRobot.com</a>-এ যান এবং বিনামূল্যে অ্যাকাউন্ট খুলুন।</li>
+              <li>নতুন মনিটর যোগ করুন: টাইপ <strong>HTTP(S)</strong>, URL = আপনার Space URL, ইন্টারভাল = <strong>৫ মিনিট</strong>।</li>
+              <li>এটি প্রতি ৫ মিনিটে একটি ping পাঠাবে এবং আপনার রেডিও ২৪/৭ চালু রাখবে।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="notice warning">
+          <strong>⚠️ সতর্কতা:</strong> আপনার source password জেনারেট করা কোডে থাকে।
+          <span class="inline-code" style="font-family:var(--font-mono)!important">main.py</span> ফাইলটি প্রকাশ্যে শেয়ার করবেন না।
+          Zeno.fm-এর source password শুধু স্ট্রিমিংয়ের জন্য — এটি দিয়ে আপনার অ্যাকাউন্টে প্রবেশ করা যায় না।
+        </div>
+
+      </div>
+    </div></div></div><footer>
+  <div>
+    <strong style="color:var(--muted);">Fly-AutoDj</strong> — Free Internet Radio Automation Generator<br>
+    Works with Zeno.fm · Hugging Face Spaces · Google Drive · FFmpeg · Icecast<br><br>
+    <span style="color:#22223a;">
+      Keywords: internet radio automation · free online radio station · 24/7 radio stream · 
+      zeno.fm autodj alternative · hugging face radio · no-code radio setup · 
+      icecast stream automation · bangla radio · hindi radio automation
+    </span>
+  </div>
+</footer>
+
+
+<script>
+
+/*
+ * ══════════════════════════════════════════════════════════════
+ * Fly-AutoDj — Internet Radio Automation Generator
+ * Author : Jannatun Naeem Tushar
+ * URL    : https://flyautodj.vercel.app
+ * ══════════════════════════════════════════════════════════════
+ *
+ * HOW THIS WEBAPP WORKS (overview)
+ * ─────────────────────────────────
+ * 1. The user fills in a form: station credentials, music categories
+ * (each is a Google Drive zip link), time segments, and audio settings.
+ *
+ * 2. On clicking Generate, JavaScript:
+ * a. Validates form inputs (required fields, pattern key match, 24-hour
+ * coverage with no gaps or overlaps).
+ * b. Builds a 24-hour lookup table (HOUR_TO_SEGMENT) mapping each clock
+ * hour to its playlist pattern — completely eliminating if/elif chains
+ * and all midnight-crossing edge cases.
+ * c. Produces two complete, copy-pasteable files:
+ * • Dockerfile  — self-contained; installs all dependencies
+ * • main.py     — the radio automation engine
+ *
+ * 3. The user pastes both files into a Hugging Face Docker Space.
+ * The Space downloads music from Google Drive on first run, then
+ * streams audio to Zeno.fm 24/7 with crossfade and loudness normalisation.
+ *
+ * GENERATED main.py ARCHITECTURE
+ * ────────────────────────────────
+ * Section 1  — Dummy HTTP server  (keeps HF health check happy on port 7860)
+ * Section 2  — Imports            (gdown, numpy pre-installed via Dockerfile)
+ * Section 3  — Configuration      (station name, Zeno.fm creds, audio settings)
+ * Section 4  — Download & Extract (bulletproof: retries + cleanup on failure)
+ * Section 5  — Track Loader       (walks category folders, builds shuffle pools)
+ * Section 6  — Playlist Patterns  (HOUR_TO_SEGMENT dict + get_current_pattern)
+ * Section 7  — Metadata           (pushes artist/title to Zeno.fm widget)
+ * Section 8  — Crossfade Engine   (linear PCM blend between tracks)
+ * Section 9  — Master FFmpeg      (encodes PCM→MP3, streams to Zeno.fm)
+ * Section 10 — Broadcast Loop     (infinite loop: picks song, streams, repeats)
+ * ══════════════════════════════════════════════════════════════
+ */
+
+/* ─────────────────────────────────────────────
+   1. DEFAULT DATA — pre-populate form
+───────────────────────────────────────────── */
+
+// Default category rows shown on page load
+const DEFAULT_CATEGORIES = [
+  { key: 'bangla',      id: '' },
+  { key: 'hindi',       id: '' },
+  { key: 'english',     id: '' },
+  { key: 'jingles',     id: '' },
+];
+
+// Default time segments shown on page load.
+// Each entry has a start hour, end hour (24-h format), and a comma-separated
+// playlist pattern using the category keys defined in DEFAULT_CATEGORIES.
+// 'Night' demonstrates a midnight-crossing segment (21→5): the hour-map builder
+// handles this correctly by wrapping around 0–4 without any special-case code.
+const DEFAULT_SEGMENTS = [
+  { label: 'Morning',   start: '5',  end: '13', pattern: 'bangla, bangla, hindi, hindi, jingles, english' },
+  { label: 'Afternoon', start: '13', end: '18', pattern: 'bangla, bangla, hindi, hindi, english, jingles' },
+  { label: 'Evening',   start: '18', end: '21', pattern: 'bangla, bangla, hindi, hindi, jingles' },
+  { label: 'Night',     start: '21', end: '5',  pattern: 'bangla, bangla, hindi, hindi, jingles' },
+];
+
+/* ─────────────────────────────────────────────
+   2. BUILD CATEGORY ROWS
+───────────────────────────────────────────── */
+
+function addCategoryRow(keyVal = '', idVal = '') {
+  const container = document.getElementById('categories-container');
+  const row = document.createElement('div');
+  row.className = 'cat-row';
+  row.innerHTML = `
+    <input type="text" placeholder="e.g. bangla" value="${keyVal}"
+           style="text-transform:lowercase;"
+           oninput="this.value=this.value.replace(/\\s+/g,'_').toLowerCase()"/>
+    <input type="text" placeholder="Google Drive File ID" value="${idVal}" />
+    <button class="btn-icon" title="Remove row" onclick="this.parentElement.remove()">×</button>
+  `;
+  container.appendChild(row);
+}
+
+// Init default rows
+DEFAULT_CATEGORIES.forEach(c => addCategoryRow(c.key, c.id));
+
+/* ─────────────────────────────────────────────
+   3. BUILD SEGMENT BLOCKS
+───────────────────────────────────────────── */
+
+let segCount = 0;
+
+function addSegmentBlock(seg = null) {
+  segCount++;
+  const container = document.getElementById('segments-container');
+  const block = document.createElement('div');
+  block.className = 'segment-block';
+  const label   = seg ? seg.label   : `Segment ${segCount}`;
+  const start   = seg ? seg.start   : '0';
+  const end     = seg ? seg.end     : '6';
+  const pattern = seg ? seg.pattern : '';
+
+  block.innerHTML = `
+    <div class="segment-header">
+      <div class="segment-title">⏱ ${label}</div>
+      <button class="btn-icon" title="Remove segment" onclick="this.closest('.segment-block').remove(); updateCoverageMap();">×</button>
+    </div>
+    <div class="seg-time-row">
+      <div class="form-group">
+        <label>Start Hour (0–23)</label>
+        <input type="number" class="seg-start" value="${start}" min="0" max="23" />
+      </div>
+      <div class="form-group">
+        <label>End Hour (0–23)</label>
+        <input type="number" class="seg-end" value="${end}" min="0" max="23" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Playlist Pattern
+        <span class="hint">Comma-separated category keys in play order</span>
+      </label>
+      <p class="pattern-hint">Use exact keys from Section 03 above (e.g. bangla, hindi, jingles)</p>
+      <textarea class="seg-pattern" rows="2">${pattern}</textarea>
+    </div>
+  `;
+  container.appendChild(block);
+}
+
+// Init default segments
+DEFAULT_SEGMENTS.forEach(s => addSegmentBlock(s));
+updateCoverageMap(); // Initial render after all default segments are loaded
+
+/* ─────────────────────────────────────────────
+   4. MANUAL LANGUAGE & TAB SWITCHING
+───────────────────────────────────────────── */
+
+function setManualLang(lang, btn) {
+  // Header toggle buttons — btn is passed directly from onclick to avoid global event dependency
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  switchManualTab(lang);
+}
+
+function switchManualTab(lang) {
+  document.querySelectorAll('.manual-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.manual-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.manual-tab').forEach(t => {
+    if ((lang === 'en' && t.textContent.includes('English')) ||
+        (lang === 'bn' && t.textContent.includes('বাংলা'))) {
+      t.classList.add('active');
+    }
+  });
+  const target = document.getElementById(`manual-${lang}`);
+  if (target) target.classList.add('active');
+}
+
+/* ─────────────────────────────────────────────
+   4b. 24-HOUR COVERAGE MAP — Real-time visual feedback
+   Renders a row of 24 colored boxes showing which hours
+   are covered, uncovered (gap), or overlapping.
+   Called after any segment is added, removed, or edited.
+───────────────────────────────────────────── */
+
+function buildHourMapFromUI() {
+  // Build an hourMap from the current state of the segment form fields.
+  // Returns { hourMap: Array(24), overlapHours: Set }
+  const hourMap = new Array(24).fill(null);
+  const overlapHours = new Set();
+
+  document.querySelectorAll('.segment-block').forEach((block, i) => {
+    const s = parseInt(block.querySelector('.seg-start').value) || 0;
+    const e = parseInt(block.querySelector('.seg-end').value)   || 0;
+    const hours = [];
+    if (s < e)       { for (let h = s; h < e;  h++) hours.push(h); }
+    else if (e === 0){ for (let h = s; h < 24; h++) hours.push(h); }
+    else             { for (let h = s; h < 24; h++) hours.push(h);
+                       for (let h = 0; h < e;  h++) hours.push(h); }
+    hours.forEach(h => {
+      if (hourMap[h] !== null) overlapHours.add(h);
+      hourMap[h] = i;
+    });
+  });
+  return { hourMap, overlapHours };
+}
+
+// Segment color palette — distinct colors for up to 8 segments
+const SEG_COLORS = ['#06d6a0','#ffd166','#ff4d6d','#118ab2','#a855f7','#f97316','#ec4899','#14b8a6'];
+
+function updateCoverageMap() {
+  const grid   = document.getElementById('coverage-grid');
+  const status = document.getElementById('coverage-status');
+  if (!grid) return;
+
+  const { hourMap, overlapHours } = buildHourMapFromUI();
+  const gapHours = [];
+
+  grid.innerHTML = '';
+  for (let h = 0; h < 24; h++) {
+    const cell = document.createElement('div');
+    cell.title = `${h}:00`;
+    cell.style.cssText = `height:28px;border-radius:3px;display:flex;align-items:center;
+                          justify-content:center;font-size:9px;font-weight:700;
+                          font-family:var(--font-mono);color:rgba(0,0,0,0.6);cursor:default;`;
+    cell.textContent = h;
+
+    if (overlapHours.has(h)) {
+      cell.style.background = 'var(--accent)';
+      cell.style.color = '#fff';
+      cell.title = `${h}:00 — OVERLAP`;
+    } else if (hourMap[h] !== null) {
+      cell.style.background = SEG_COLORS[hourMap[h] % SEG_COLORS.length];
+    } else {
+      cell.style.background = '#222235';
+      cell.style.border = '1px solid var(--border)';
+      cell.style.color = '#444460';
+      gapHours.push(h);
+    }
+    grid.appendChild(cell);
+  }
+
+  // Status message
+  const gaps = hourMap.map((v,h) => v===null ? h : null).filter(h => h!==null);
+  if (gaps.length === 0 && overlapHours.size === 0) {
+    status.innerHTML = '<span style="color:var(--accent3);">✅ All 24 hours covered — no gaps, no overlaps. Ready to generate!</span>';
+  } else {
+    let msg = '';
+    if (gaps.length)
+      msg += `<span style="color:var(--muted);">⚠ Gap: hours ${gaps.map(h=>h+':00').join(', ')} not covered.</span> `;
+    if (overlapHours.size)
+      msg += `<span style="color:var(--accent);">⚠ Overlap: hours ${[...overlapHours].map(h=>h+':00').join(', ')} covered by multiple segments.</span>`;
+    status.innerHTML = msg;
+  }
+}
+
+// Observe segment container for changes (input events from start/end fields)
+document.addEventListener('input', e => {
+  if (e.target.matches('.seg-start, .seg-end')) updateCoverageMap();
+});
+
+/* ─────────────────────────────────────────────
+   5. COPY CODE BUTTON
+   Uses Clipboard API with execCommand fallback for
+   non-HTTPS / embedded environments (e.g. local file open)
+───────────────────────────────────────────── */
+
+function copyCode(elementId, btn) {
+  const text = document.getElementById(elementId).textContent;
+
+  function onSuccess() {
+    btn.textContent = '✓ COPIED';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'COPY'; btn.classList.remove('copied'); }, 2500);
+  }
+
+  function onFail() {
+    btn.textContent = '✗ ERROR';
+    setTimeout(() => { btn.textContent = 'COPY'; }, 2000);
+  }
+
+  // Method 1: Modern Clipboard API (works on HTTPS)
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+      // Method 2: Fallback via a temporary textarea + execCommand (works in local files & HTTP)
+      fallbackCopy(text, onSuccess, onFail);
+    });
+  } else {
+    // Method 2 directly if Clipboard API unavailable
+    fallbackCopy(text, onSuccess, onFail);
+  }
+}
+
+function fallbackCopy(text, onSuccess, onFail) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand('copy');
+    ok ? onSuccess() : onFail();
+  } catch (e) {
+    onFail();
+  } finally {
+    document.body.removeChild(ta);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   6. COLLECT FORM DATA
+   Reads every form field and returns a single 'd' object that is
+   passed to both buildDockerfile() and buildMainPy(). Keeping all
+   data collection in one place makes it easy to add new fields later.
+───────────────────────────────────────────── */
+
+function collectFormData() {
+  // Station info
+  const stationName  = document.getElementById('station_name').value.trim() || 'My Radio';
+  const timezone     = parseFloat(document.getElementById('timezone').value);
+  const streamServer = document.getElementById('stream_server').value.trim();
+  const streamPort   = document.getElementById('stream_port').value.trim();
+  const streamUser   = document.getElementById('stream_user').value.trim();
+  const streamPass   = document.getElementById('stream_password').value.trim();
+  const mountPoint   = document.getElementById('mount_point').value.trim();
+  // isNaN check instead of || 2: if the user enters 0 (disable crossfade),
+  // parseInt returns 0 which is falsy, so '|| 2' would wrongly override it.
+  // isNaN correctly treats only non-numeric/empty input as a fallback to 2.
+  const crossfadeInput = parseInt(document.getElementById('crossfade').value);
+  const crossfade      = isNaN(crossfadeInput) ? 2 : crossfadeInput;
+  const bitrate      = document.getElementById('bitrate').value;
+
+  // Categories
+  const categories = {};
+  document.querySelectorAll('.cat-row').forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const key = inputs[0].value.trim();
+    const id  = inputs[1].value.trim();
+    if (key && id) categories[key] = id;
+  });
+
+  // Segments
+  const segments = [];
+  document.querySelectorAll('.segment-block').forEach(block => {
+    const start   = parseInt(block.querySelector('.seg-start').value);
+    const end     = parseInt(block.querySelector('.seg-end').value);
+    const pattern = block.querySelector('.seg-pattern').value
+      .split(',').map(s => s.trim()).filter(Boolean);
+    if (pattern.length > 0) segments.push({ start, end, pattern });
+  });
+
+  return { stationName, timezone, streamServer, streamPort, streamUser, streamPass,
+           mountPoint, crossfade, bitrate, categories, segments };
+}
+
+/* ─────────────────────────────────────────────
+   7. GENERATE DOCKERFILE
+   Returns the complete Dockerfile as a string.
+   Design decisions:
+     • Dependencies (gdown, numpy) are installed via RUN pip install
+       directly — no separate requirements.txt file needed. This makes
+       the Space fully self-contained with just two files.
+     • python -u forces unbuffered stdout so Hugging Face log shows
+       real-time print output (song names, download progress, errors).
+     • ffmpeg is installed at the OS level; it includes libmp3lame for
+       MP3 encoding, so no separate 'lame' package is needed.
+───────────────────────────────────────────── */
+function buildDockerfile() {
+  // FIX A: Dependencies are installed directly in the Dockerfile.
+  // Previously, the Dockerfile had 'COPY requirements.txt' which required
+  // the user to manually create a third file. If forgotten, Docker would
+  // fail immediately on the COPY command with "file not found".
+  // Now everything is self-contained in two files (Dockerfile + main.py).
+  //
+  // FIX B: CMD uses 'python -u' for unbuffered output.
+  // Without -u, Python buffers stdout in Docker, so Hugging Face logs
+  // show nothing in real-time — making debugging impossible.
+  return `FROM python:3.9-slim
+
+# Install FFmpeg (includes libmp3lame for MP3 encoding) and Python build tools
+RUN apt-get update && \\
+    apt-get install -y ffmpeg gcc python3-dev && \\
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy all project files into the container
+COPY . /app
+
+# Install Python dependencies directly — no separate requirements.txt needed
+RUN pip install --no-cache-dir gdown numpy
+
+# Hugging Face Spaces requires port 7860 to be open for health checks
+EXPOSE 7860
+
+# -u flag: forces unbuffered output so logs appear in real-time in HF dashboard
+CMD ["python", "-u", "main.py"]`;
+}
+
+/* ─────────────────────────────────────────────
+   8. GENERATE main.py CODE
+   This is the core code generator. It takes the collected form data 'd'
+   and produces the complete main.py source as a JavaScript template string.
+
+   KEY ARCHITECTURAL DECISIONS in the generated Python:
+   ─────────────────────────────────────────────────────
+   • HOUR_TO_SEGMENT dict (not if/elif chain):
+       Built here in JS at generation time. Maps each of the 24 clock hours
+       directly to its segment pattern. Eliminates all midnight-crossing logic,
+       fractional timezone edge cases, and elif-chain generation bugs.
+       The Python runtime does a single dict lookup — zero conditional logic.
+
+   • timedelta for local time (not integer arithmetic):
+       utcnow().hour + offset drops the minutes component, causing up to ±1 hour
+       error for fractional timezones (e.g. UTC+5:30 India). timedelta applied to
+       the full datetime object handles all cases correctly.
+
+   • Bulletproof download loop (success flag + shutil.rmtree):
+       If download or extraction fails, the incomplete directory is deleted so the
+       next container restart retries cleanly. Without this, an empty folder would
+       silently skip the retry — leaving that category with 0 tracks forever.
+
+   • Shuffle pools (not random.choice):
+       Each category has its own pool that is fully exhausted before reshuffling,
+       guaranteeing no song repeats until the entire category has played once.
+───────────────────────────────────────────── */
+
+function buildMainPy(d) {
+  // Build DRIVE_FILES dict string
+  const driveLines = Object.entries(d.categories)
+    .map(([k, v]) => `    "${k}": "${v}",`)
+    .join('\n');
+
+  // Build timezone offset expression
+  const tzOffset = Number.isInteger(d.timezone)
+    ? `${d.timezone}`
+    : `${d.timezone}`;  // e.g. 5.5 for India
+
+  // ── SEGMENT CODE GENERATION — Hour Lookup Table approach ─────────────────
+  //
+  // ARCHITECTURE DECISION:
+  // Instead of generating an if/elif chain (which is error-prone for midnight-crossing
+  // segments and any number of segments), we build a 24-entry Python dict at code-gen time.
+  // Each hour 0–23 maps directly to its segment. The generated Python just does dict lookup.
+  // This makes the approach trivially correct for any number of segments and any time range.
+  //
+  // Steps:
+  //   1. Build an hourMap[0..23] in JavaScript from the user's segment definitions.
+  //   2. Detect gaps (uncovered hours) and overlaps.
+  //   3. Serialize the map into a Python dict literal in the generated code.
+  //   4. get_current_pattern() becomes a one-liner: return HOUR_TO_SEGMENT[local_hour]
+
+  // Build segment pattern list constants (e.g. SEGMENT_1_PATTERN = ['bangla', 'hindi', ...])
+  const segConsts = d.segments.map((seg, i) => {
+    const name  = `SEGMENT_${i+1}_PATTERN`;
+    const label = `Segment ${i+1} — ${seg.start}:00 – ${seg.end}:00`;
+    const items = seg.pattern.map(p => `'${p}'`).join(', ');
+    return `${name} = [${items}]  # ${label}`;
+  }).join('\n');
+
+  // Build hourMap: for each of the 24 hours, record which segment index covers it.
+  // Handles: normal ranges, end-at-midnight (end=0), true midnight-crossing (start > end > 0)
+  const hourMap   = new Array(24).fill(null);   // null = uncovered gap
+  const overlapHours = new Set();
+
+  d.segments.forEach((seg, i) => {
+    const hours = [];
+    const s = seg.start, e = seg.end;
+    if (s < e) {
+      // Normal e.g. 6→18 covers hours 6,7,...,17
+      for (let h = s; h < e; h++) hours.push(h);
+    } else if (e === 0) {
+      // Ends exactly at midnight e.g. 21→0 covers hours 21,22,23
+      for (let h = s; h < 24; h++) hours.push(h);
+    } else {
+      // True midnight-cross e.g. 22→2 covers 22,23,0,1
+      for (let h = s; h < 24; h++) hours.push(h);
+      for (let h = 0; h < e;  h++) hours.push(h);
+    }
+    hours.forEach(h => {
+      if (hourMap[h] !== null) overlapHours.add(h);
+      hourMap[h] = i;
+    });
+  });
+
+  // Build the Python dict literal for HOUR_TO_SEGMENT.
+  // We iterate all 24 hours and for each look up which segment covers it.
+  // Gap hours (no segment assigned) fall back to SEGMENT_1_PATTERN with a
+  // ⚠ GAP marker so the stream never crashes — though gaps are blocked by
+  // the UI validation before this point is ever reached.
+  // Format: { 0: (SEGMENT_3_PATTERN, "Night"), 1: (SEGMENT_3_PATTERN, "Night"), ... }
+  const hourDictLines = [];
+  for (let h = 0; h < 24; h++) {
+    const i = hourMap[h];
+    if (i !== null) {
+      const varName = `SEGMENT_${i+1}_PATTERN`;
+      const label   = `Segment ${i+1} (${d.segments[i].start}:00–${d.segments[i].end}:00)`;
+      hourDictLines.push(`    ${h}: (${varName}, "${label}"),`);
+    } else {
+      // Gap hour: fallback to segment 1 so the stream never crashes
+      hourDictLines.push(`    ${h}: (SEGMENT_1_PATTERN, "Fallback — hour ${h} not assigned"),  # ⚠ GAP`);
+    }
+  }
+  const hourDictStr = hourDictLines.join('\n');
+
+  return `import os
+import sys
+import json
+import zipfile
+import subprocess
+import random
+import time
+import datetime
+import urllib.request
+import urllib.parse
+import base64
+import threading
+import shutil  # Used for rmtree: cleans up failed download directories on restart
+from http.server import SimpleHTTPRequestHandler
+from socketserver import TCPServer
+
+# ===========================================================
+# 1. DUMMY WEB SERVER — keeps Hugging Face health check happy
+# ===========================================================
+def start_dummy_server():
+    class ReusableTCPServer(TCPServer):
+        allow_reuse_address = True  # Prevents "port already in use" on restart
+
+    class QuietHandler(SimpleHTTPRequestHandler):
+        def log_message(self, format, *args): return  # Suppress access logs
+
+    def run_server():
+        try:
+            with ReusableTCPServer(("0.0.0.0", 7860), QuietHandler) as httpd:
+                print("🚀 Web Server running on port 7860 — Hugging Face health check OK")
+                httpd.serve_forever()
+        except Exception as e:
+            print(f"Server Error: {e}")
+
+    threading.Thread(target=run_server, daemon=True).start()
+
+start_dummy_server()
+
+
+# ===========================================================
+# 2. IMPORTS — gdown and numpy are pre-installed via Dockerfile
+#    (RUN pip install --no-cache-dir gdown numpy)
+# ===========================================================
+import gdown
+import numpy as np
+
+
+# ===========================================================
+# 3. CONFIGURATION — Generated by Fly-AutoDj
+#    Station: ${d.stationName}
+# ===========================================================
+
+STATION_NAME    = "${d.stationName}"
+
+# ── Zeno.fm / Icecast stream credentials ──
+STREAM_SERVER   = "${d.streamServer}"
+STREAM_PORT     = "${d.streamPort}"
+STREAM_USER     = "${d.streamUser}"
+STREAM_PASSWORD = "${d.streamPass}"
+MOUNT_POINT     = "${d.mountPoint}"
+
+# ── Google Drive zip files — one per music category ──
+DRIVE_FILES = {
+${driveLines}
+}
+
+# ── Directories ──
+BASE_MUSIC_DIR  = "extracted_songs"
+
+# ── Full Icecast stream URL ──
+ZENO_STREAM_URL = f"icecast://{STREAM_USER}:{STREAM_PASSWORD}@{STREAM_SERVER}:{STREAM_PORT}/{MOUNT_POINT}"
+
+# ── Audio / Crossfade settings ──
+SAMPLE_RATE       = 44100
+CHANNELS          = 2
+BYTES_PER_SAMPLE  = 2
+BYTES_PER_SECOND  = SAMPLE_RATE * CHANNELS * BYTES_PER_SAMPLE  # 176,400 bytes/sec
+CROSSFADE_SECONDS = ${d.crossfade}
+CROSSFADE_SIZE    = CROSSFADE_SECONDS * BYTES_PER_SECOND
+CHUNK_SIZE        = 4096
+BITRATE           = "${d.bitrate}k"
+
+# ── Local timezone offset from UTC (for segment scheduling) ──
+TIMEZONE_OFFSET   = ${tzOffset}
+
+
+# ===========================================================
+# 4. DOWNLOAD & EXTRACT — Songs downloaded from Google Drive
+#
+# BULLETPROOF STRATEGY:
+# A 'success' flag tracks whether download + extraction fully completed.
+# If anything fails at any step, the category directory is deleted via
+# shutil.rmtree() so the next restart finds it absent and retries cleanly.
+# Without this, a failed run leaves an empty folder behind, which causes
+# the 'if not os.path.exists(category_dir)' check to silently skip
+# the retry — leaving that category with 0 tracks forever.
+# ===========================================================
+os.makedirs(BASE_MUSIC_DIR, exist_ok=True)
+
+for category, file_id in DRIVE_FILES.items():
+    category_dir = os.path.join(BASE_MUSIC_DIR, category)
+
+    if not os.path.exists(category_dir):
+        os.makedirs(category_dir, exist_ok=True)
+        print(f"\\n📥 Downloading [{category.upper()}] from Google Drive...")
+        temp_zip = f"temp_{category}.zip"
+        success  = False  # Will be set True only if download + extraction both succeed
+
+        # ── Step 1: Download (two methods for resilience) ──
+        try:
+            gdown.download(id=file_id, output=temp_zip, quiet=False)
+        except Exception as e:
+            print(f"⚠️ Method 1 failed ({e}). Trying direct URL...")
+            try:
+                gdown.download(f"https://drive.google.com/uc?id={file_id}", temp_zip, quiet=False)
+            except Exception as e2:
+                print(f"❌ Both download methods failed for [{category}]: {e2}")
+
+        # ── Step 2: Extract (only if zip exists) ──
+        if os.path.exists(temp_zip):
+            print(f"📂 Extracting [{category.upper()}]...")
+            try:
+                with zipfile.ZipFile(temp_zip, 'r') as zf:
+                    zf.extractall(category_dir)
+                os.remove(temp_zip)  # Free disk space immediately after extraction
+                print(f"✅ [{category.upper()}] ready!")
+                success = True        # Both steps completed successfully
+            except Exception as e:
+                print(f"❌ Extraction error [{category}]: {e}")
+                if os.path.exists(temp_zip):
+                    os.remove(temp_zip)  # Clean up broken zip
+
+        # ── Step 3: Cleanup on failure ──
+        # If success is still False (download failed, zip missing, or extraction crashed),
+        # remove the empty/incomplete directory so the next restart retries from scratch.
+        if not success:
+            print(f"⚠️ [{category.upper()}] failed — removing incomplete directory for clean retry on next restart.")
+            shutil.rmtree(category_dir, ignore_errors=True)
+
+print("\\n🎉 All song libraries loaded!")
+
+
+# ===========================================================
+# 5. TRACK LOADER — Scans extracted folders for MP3 files
+# ===========================================================
+def get_mp3s(category):
+    """Return all .mp3 file paths under the given category folder."""
+    mp3s = []
+    path = os.path.join(BASE_MUSIC_DIR, category)
+    if os.path.exists(path):
+        for root, _, files in os.walk(path):
+            for f in files:
+                if f.lower().endswith('.mp3'):
+                    mp3s.append(os.path.join(root, f))
+    return mp3s
+
+# Build master library: { category_key: [list of mp3 paths] }
+master_library = {cat: get_mp3s(cat) for cat in DRIVE_FILES}
+for cat, files in master_library.items():
+    print(f"🎵 [{cat.upper()}] → {len(files)} tracks loaded.")
+
+# Shuffle pools: each category has its own pool that refills when empty
+song_pools = {cat: [] for cat in DRIVE_FILES}
+
+def get_next_song(category):
+    """
+    Returns next song path from a shuffle pool.
+    When the pool is empty it refills with a fresh shuffle — no repeats until all songs played.
+    """
+    if not song_pools[category]:
+        song_pools[category] = master_library[category].copy()
+        random.shuffle(song_pools[category])
+    return song_pools[category].pop() if song_pools[category] else None
+
+
+# ===========================================================
+# 6. TIME-BASED PLAYLIST PATTERNS
+#    Each pattern is a list of category keys in play order.
+#    The scheduler loops through the pattern endlessly.
+# ===========================================================
+
+${segConsts}
+
+# Hour-to-segment lookup table — built at code-generation time by Fly-AutoDj.
+# Maps every hour of the day (0–23) directly to its playlist pattern and label.
+# This approach is bulletproof for any number of segments and any time range,
+# including midnight-crossing segments (e.g. 22:00 → 02:00).
+# No if/elif chain needed — zero runtime logic, zero edge-case bugs.
+HOUR_TO_SEGMENT = {
+${hourDictStr}
+}
+
+def get_current_pattern():
+    """Return the active playlist pattern for the current local hour."""
+    # FIX: Use timedelta instead of integer arithmetic.
+    # The old formula  int((utcnow().hour + TIMEZONE_OFFSET) % 24)  drops the
+    # minutes component, causing up to 1 hour error for fractional timezones
+    # such as UTC+5:30 (India).  Example: UTC 10:45 + 5.5 = int(15.5) = 15,
+    # but the correct local hour is 16 (10:45 + 5:30 = 16:15).
+    # timedelta handles floats correctly and accounts for the full datetime.
+    offset    = datetime.timedelta(hours=TIMEZONE_OFFSET)
+    local_now = datetime.datetime.utcnow() + offset
+    local_hour = local_now.hour
+    return HOUR_TO_SEGMENT.get(local_hour, (SEGMENT_1_PATTERN, "Fallback"))
+
+
+# ===========================================================
+# 7. METADATA — Sends track info to Zeno.fm widget / player
+# ===========================================================
+def push_metadata(artist, title):
+    """Send artist/title to the Icecast /admin/metadata endpoint (non-blocking)."""
+    def _send():
+        time.sleep(CROSSFADE_SECONDS)  # Wait until crossfade completes
+        try:
+            song_str = f"{artist} - {title}"
+            encoded  = urllib.parse.quote(song_str)
+            url = (
+                f"http://{STREAM_SERVER}:{STREAM_PORT}/admin/metadata"
+                f"?pass={STREAM_PASSWORD}&mode=updinfo"
+                f"&mount=/{MOUNT_POINT}&song={encoded}"
+            )
+            req = urllib.request.Request(url)
+            b64 = base64.b64encode(f"{STREAM_USER}:{STREAM_PASSWORD}".encode()).decode()
+            req.add_header("Authorization", f"Basic {b64}")
+            req.add_header("User-Agent", f"{STATION_NAME}-Automation/1.0")
+            urllib.request.urlopen(req, timeout=5)
+            print(f"📡 Now Playing → {song_str}")
+        except Exception:
+            pass  # Metadata failure is non-critical; stream continues
+
+    threading.Thread(target=_send, daemon=True).start()
+
+
+def read_metadata(path):
+    """Read ID3 artist/title tags from an MP3 using ffprobe. Falls back to filename."""
+    try:
+        result = subprocess.run(
+            ['ffprobe', '-v', 'quiet', '-print_format', 'json',
+             '-show_entries', 'format_tags=artist,title', path],
+            capture_output=True, text=True, timeout=5
+        )
+        tags = json.loads(result.stdout).get('format', {}).get('tags', {})
+        artist = (tags.get('artist') or tags.get('ARTIST') or '').strip()
+        title  = (tags.get('title')  or tags.get('TITLE')  or '').strip()
+        if artist and title:
+            return artist, title
+    except Exception:
+        pass
+
+    # Fallback: parse "Artist - Title" from filename
+    name = os.path.splitext(os.path.basename(path))[0].replace('_', ' ')
+    for sep in [' - ', '-']:
+        if sep in name:
+            parts = name.split(sep, 1)
+            return parts[0].strip(), parts[1].strip()
+    return STATION_NAME, name.strip()
+
+
+# ===========================================================
+# 8. CROSSFADE ENGINE
+#    Smoothly blends the tail of one track into the head of the next.
+# ===========================================================
+def blend(tail_bytes, head_bytes):
+    """Linear crossfade between two raw PCM buffers (int16, stereo)."""
+    min_len = min(len(tail_bytes), len(head_bytes))
+    min_len -= min_len % 2  # Ensure alignment to 2-byte (int16) boundaries
+
+    if min_len == 0:
+        return head_bytes
+
+    tail  = np.frombuffer(tail_bytes[:min_len], dtype=np.int16).astype(np.float32)
+    head  = np.frombuffer(head_bytes[:min_len], dtype=np.int16).astype(np.float32)
+    t     = np.linspace(0.0, 1.0, len(tail))
+    mixed = np.clip(tail * (1.0 - t) + head * t, -32768, 32767).astype(np.int16)
+    extra = head_bytes[min_len:] if len(head_bytes) > min_len else b''
+    return mixed.tobytes() + extra
+
+
+def stream_track(worker_out, master_in, prev_tail):
+    """
+    Pipe one song's PCM audio into the master ffmpeg stdin.
+    Phase 1: Read the crossfade head, blend with previous track's tail, write blended audio.
+    Phase 2: Stream the rest of the song normally.
+    Phase 3: Return the tail bytes for the next crossfade.
+    """
+    # ── Phase 1: Crossfade ──
+    new_head = bytearray()
+    if prev_tail:
+        while len(new_head) < CROSSFADE_SIZE:
+            want  = min(CHUNK_SIZE, CROSSFADE_SIZE - len(new_head))
+            chunk = worker_out.read(want)
+            if not chunk:
+                break
+            new_head.extend(chunk)
+        if new_head:
+            master_in.write(blend(prev_tail, bytes(new_head)))
+            master_in.flush()
+
+    # ── Phase 2: Normal stream ──
+    rolling = bytearray()
+    while True:
+        chunk = worker_out.read(CHUNK_SIZE)
+        if not chunk:
+            break
+        rolling.extend(chunk)
+        if len(rolling) > CROSSFADE_SIZE:
+            flush = len(rolling) - CROSSFADE_SIZE
+            master_in.write(bytes(rolling[:flush]))
+            master_in.flush()
+            del rolling[:flush]
+
+    # ── Phase 3: Return tail for next crossfade ──
+    return bytes(rolling)
+
+
+# ===========================================================
+# 9. MASTER FFMPEG PROCESS — Encodes PCM → MP3 and sends to Zeno
+# ===========================================================
+def start_master():
+    """Launch the master ffmpeg process that streams encoded audio to Zeno.fm."""
+    cmd = [
+        'ffmpeg', '-re',
+        '-f', 's16le', '-ar', '44100', '-ac', '2', '-i', '-',
+        '-c:a', 'libmp3lame', '-b:a', BITRATE,
+        '-reservoir', '0',
+        '-content_type', 'audio/mpeg',
+        '-f', 'mp3',
+        ZENO_STREAM_URL
+    ]
+    print("🔗 Connecting to Zeno.fm stream server...")
+    return subprocess.Popen(cmd, stdin=subprocess.PIPE,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+
+
+# ===========================================================
+# 10. MAIN BROADCAST LOOP
+# ===========================================================
+print(f"\\n🚀 {STATION_NAME} — Stream Engine starting...")
+master_proc = start_master()
+
+current_pattern, segment_name = get_current_pattern()
+pattern_index = 0
+prev_tail     = b''
+
+print(f"📻 Active Segment : {segment_name}")
+print(f"📋 Pattern        : {current_pattern}\\n")
+
+while True:
+    # Check if the time segment has changed since the last song
+    new_pattern, new_segment = get_current_pattern()
+    if new_pattern != current_pattern:
+        current_pattern = new_pattern
+        pattern_index   = 0
+        print(f"\\n🕐 Segment → {new_segment}")
+        print(f"📋 Pattern → {current_pattern}\\n")
+
+    # Pick the next category from the pattern (loops endlessly)
+    category  = current_pattern[pattern_index]
+    next_song = get_next_song(category)
+
+    if next_song:
+        artist, title = read_metadata(next_song)
+        print(f"▶ [{category.upper()}] {artist} — {title}")
+        push_metadata(artist, title)
+
+        # Worker ffmpeg: decode MP3 → PCM with loudness normalization
+        worker_cmd = [
+            'ffmpeg', '-i', next_song,
+            '-af', 'dynaudnorm=framelen=500:gausssize=11:peak=0.95:correctdc=1',
+            '-f', 's16le', '-ar', '44100', '-ac', '2', '-'
+        ]
+
+        try:
+            worker = subprocess.Popen(worker_cmd,
+                                      stdout=subprocess.PIPE,
+                                      stderr=subprocess.DEVNULL)
+            try:
+                prev_tail = stream_track(worker.stdout, master_proc.stdin, prev_tail)
+
+            except BrokenPipeError:
+                # Zeno.fm disconnected — kill both processes and reconnect
+                print("⚠️ Zeno.fm disconnected. Reconnecting in 3 seconds...")
+                try: worker.kill()      # Kill worker to free resources
+                except Exception: pass
+                try: master_proc.kill() # Kill broken master
+                except Exception: pass
+                time.sleep(3)
+                master_proc = start_master()
+                prev_tail   = b''
+                print("✅ Reconnected to Zeno.fm!")
+
+            worker.stdout.close()
+            worker.wait()
+
+        except Exception as e:
+            print(f"⚠️ Track error [{os.path.basename(next_song)}]: {e}")
+
+        pattern_index = (pattern_index + 1) % len(current_pattern)
+
+    else:
+        # No tracks available in this category — skip and continue
+        print(f"⚠️ No tracks in [{category.upper()}]. Skipping...")
+        pattern_index = (pattern_index + 1) % len(current_pattern)
+        time.sleep(1)
+`;
+}
+
+/* ─────────────────────────────────────────────
+   10. MAIN GENERATE FUNCTION — called on button click
+   Runs in three phases:
+     Phase A — Validate inputs: required fields, pattern key typos,
+               and 24-hour coverage. Gap/overlap is a hard block —
+               generation is refused until all 24 hours are covered
+               exactly once.
+     Phase B — Call buildDockerfile() and buildMainPy(d) to produce
+               the two complete file strings.
+     Phase C — Inject strings into <pre> output blocks and scroll
+               the user to the result.
+───────────────────────────────────────────── */
+
+function generateCode() {
+  const d = collectFormData();
+
+  // ── Validation ──────────────────────────────────────────────────────────
+  if (!d.streamPass) {
+    alert('Please enter your Stream Password (from Zeno.fm).'); return;
+  }
+  if (!d.mountPoint) {
+    alert('Please enter your Mount Point (from Zeno.fm).'); return;
+  }
+  if (Object.keys(d.categories).length === 0) {
+    alert('Please add at least one music category with a Google Drive File ID.'); return;
+  }
+  if (d.segments.length === 0) {
+    alert('Please add at least one time segment with a playlist pattern.'); return;
+  }
+
+  // ── Validation A: Pattern key cross-check ───────────────────────────────
+  // Every key in playlist patterns must exactly match a defined category key.
+  // Mismatches (e.g. 'jingle' vs 'jingles') cause silent skips at runtime.
+  const definedKeys = new Set(Object.keys(d.categories));
+  const badKeys = new Set();
+  d.segments.forEach(seg => {
+    seg.pattern.forEach(key => { if (!definedKeys.has(key)) badKeys.add(key); });
+  });
+  if (badKeys.size > 0) {
+    const ok = confirm(
+      `⚠️ Pattern key mismatch!\n\n` +
+      `Keys in patterns but NOT in your categories:\n  "${[...badKeys].join(', ')}"\n\n` +
+      `Defined keys: ${[...definedKeys].join(', ')}\n\n` +
+      `These slots will be silently skipped. Fix the keys or click OK to generate anyway.`
+    );
+    if (!ok) return;
+  }
+
+  // ── Validation B: 24-hour coverage check ──────────────────────────────────
+  // Re-build hourMap from collected segments (same logic as buildMainPy uses).
+  // This is the single source of truth — one algorithm, used for both UI display and validation.
+  const valHourMap = new Array(24).fill(null);
+  const valOverlap = new Set();
+  d.segments.forEach((seg, i) => {
+    const hours = [];
+    const s = seg.start, e = seg.end;
+    if (s < e)      { for (let h = s; h < e;  h++) hours.push(h); }
+    else if (e === 0){ for (let h = s; h < 24; h++) hours.push(h); }
+    else            { for (let h = s; h < 24; h++) hours.push(h);
+                      for (let h = 0; h < e;  h++) hours.push(h); }
+    hours.forEach(h => { if (valHourMap[h] !== null) valOverlap.add(h); valHourMap[h] = i; });
+  });
+
+  const gapHours     = valHourMap.map((v,h) => v === null ? h : null).filter(h => h !== null);
+  const overlapHours = [...valOverlap];
+
+  // Block generation if there are gap or overlap hours (hard errors)
+  if (gapHours.length > 0 || overlapHours.length > 0) {
+    let msg = '⚠️ Time Segment Problems Found!\n\n';
+    if (gapHours.length > 0)
+      msg += `GAP — These hours are not covered by any segment:\n  ${gapHours.map(h=>h+':00').join(', ')}\n\n`;
+    if (overlapHours.length > 0)
+      msg += `OVERLAP — These hours are claimed by more than one segment:\n  ${overlapHours.map(h=>h+':00').join(', ')}\n\n`;
+    msg += 'Please fix your segment start/end times so all 24 hours are covered exactly once.';
+    alert(msg);
+    return;
+  }
+
+  // Generate code strings
+  const dockerfileCode = buildDockerfile(d);
+  const mainpyCode     = buildMainPy(d);
+
+  // Inject into output blocks
+  document.getElementById('dockerfile-output').textContent = dockerfileCode;
+  document.getElementById('mainpy-output').textContent     = mainpyCode;
+
+  // Show output section
+  const outputSection = document.getElementById('output-section');
+  outputSection.classList.add('visible');
+
+  // Scroll to output
+  setTimeout(() => outputSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+</script>
+</body>
+</html>
