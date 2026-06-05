@@ -3,30 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Favicon: radio emoji rendered as SVG for universal browser support (no external file needed) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>" />
 
-  <title>Fly-AutoDj — Free Online Radio Automation | Hugging Face + Zeno.fm</title>
+  <!-- ===== SEO: Primary Meta Tags ===== -->
+  <title>Fly-AutoDJ — Free Online Radio Automation | Hugging Face + Zeno.fm</title>
   <meta name="description" content="Generate free internet radio automation code for Hugging Face Spaces and Zeno.fm. No coding skills needed. Set up 24/7 online radio with crossfade, playlist scheduling, and loudness normalization — completely free." />
   <meta name="keywords" content="internet radio automation, free online radio, free cloud radio automation, zeno.fm automation, hugging face radio, 24/7 radio stream, radio playlist generator, icecast stream automation, free radio station setup, online radio without server, autodj alternative, radio automation software free, internet radio code generator, crossfade radio stream, bangla radio online, hindi radio automation" />
   <meta name="author" content="Jannatun Naeem Tushar" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://flyautodj.vercel.app/" />
 
+  <!-- ===== SEO: Open Graph (Facebook, WhatsApp, LinkedIn) ===== -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://flyautodj.vercel.app/" />
-  <meta property="og:title" content="Fly-AutoDj — Free Internet Radio Automation" />
+  <meta property="og:title" content="Fly-AutoDJ — Free Internet Radio Automation" />
   <meta property="og:description" content="No-code tool to generate 24/7 internet radio automation using Hugging Face and Zeno.fm. Custom playlist patterns, crossfade, loudness normalization — all free." />
   <meta property="og:image" content="https://flyautodj.vercel.app/og-image.png" />
 
+  <!-- ===== SEO: Twitter Card ===== -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Fly-AutoDj — Free Internet Radio Automation" />
+  <meta name="twitter:title" content="Fly-AutoDJ — Free Internet Radio Automation" />
   <meta name="twitter:description" content="Generate free 24/7 internet radio automation code. No programming needed. Works with Zeno.fm and Hugging Face Spaces." />
 
+  <!-- ===== SEO: Structured Data (Schema.org) — helps AI search engines & Google ===== -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Fly-AutoDj — Free Internet Radio Automation",
+    "name": "Fly-AutoDJ — Free Internet Radio Automation",
     "url": "https://flyautodj.vercel.app/",
     "description": "A free no-code tool to generate Dockerfile and Python automation code for running a 24/7 internet radio station using Hugging Face Spaces and Zeno.fm. Features include time-based playlist scheduling, crossfade, loudness normalization, and Google Drive song library support.",
     "applicationCategory": "MultimediaApplication",
@@ -37,6 +42,7 @@
   }
   </script>
 
+  <!-- ===== Fonts ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -615,8 +621,9 @@
 
 <div class="wrapper">
 
+  <!-- ===== HEADER ===== -->
   <header>
-    <div class="logo-badge">🎙 Fly-AutoDj</div>
+    <div class="logo-badge">🎙 Fly-AutoDJ</div>
     <h1>Internet Radio<br>Automation Generator</h1>
     <p class="subtitle">
       No coding skills needed. Fill in the form below — get a ready-to-run
@@ -624,12 +631,16 @@
       24/7 online radio station on Hugging Face + Zeno.fm.
     </p>
 
+    <!-- Language toggle for the manual section -->
     <div class="lang-toggle">
       <button class="lang-btn active" onclick="setManualLang('en', this)">English</button>
       <button class="lang-btn" onclick="setManualLang('bn', this)">বাংলা</button>
     </div>
   </header>
 
+  <!-- ===================================================================
+       SECTION 1 — STATION IDENTITY
+  ==================================================================== -->
   <div class="section-label">01 — Station Identity</div>
 
   <div class="card">
@@ -661,6 +672,9 @@
     </div>
   </div>
 
+  <!-- ===================================================================
+       SECTION 2 — STREAM SERVER
+  ==================================================================== -->
   <div class="section-label">02 — Stream Server (Zeno.fm)</div>
 
   <div class="card">
@@ -702,6 +716,9 @@
     </div>
   </div>
 
+  <!-- ===================================================================
+       SECTION 3 — SONG CATEGORIES & GOOGLE DRIVE
+  ==================================================================== -->
   <div class="section-label">03 — Song Libraries (Google Drive)</div>
 
   <div class="card">
@@ -719,10 +736,14 @@
     </div>
 
     <div id="categories-container">
-      </div>
+      <!-- Rows added by JS below -->
+    </div>
     <button class="btn-add" onclick="addCategoryRow()">+ Add Another Category</button>
   </div>
 
+  <!-- ===================================================================
+       SECTION 4 — TIME SEGMENTS
+  ==================================================================== -->
   <div class="section-label">04 — Time Segments & Playlist Patterns</div>
 
   <div class="card">
@@ -736,6 +757,7 @@
       <em><code style="color:var(--accent2);font-size:11px;">bangla, bangla, hindi, jingles</code></em>
     </div>
 
+    <!-- 24-hour visual coverage checker -->
     <div style="margin-bottom:20px;">
       <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
                   color:var(--muted);margin-bottom:10px;">24-Hour Coverage Map</div>
@@ -749,10 +771,14 @@
     </div>
 
     <div id="segments-container">
-      </div>
+      <!-- Rendered by JS -->
+    </div>
     <button class="btn-add" onclick="addSegmentBlock()">+ Add Time Segment</button>
   </div>
 
+  <!-- ===================================================================
+       SECTION 5 — AUDIO SETTINGS
+  ==================================================================== -->
   <div class="section-label">05 — Audio Settings</div>
 
   <div class="card">
@@ -779,10 +805,16 @@
     </div>
   </div>
 
+  <!-- ===================================================================
+       GENERATE BUTTON
+  ==================================================================== -->
   <button class="btn-generate" onclick="generateCode()">
     ⚡ Generate Dockerfile &amp; main.py
   </button>
 
+  <!-- ===================================================================
+       OUTPUT SECTION
+  ==================================================================== -->
   <div class="output-section" id="output-section">
 
     <div class="section-label">Generated Code</div>
@@ -792,6 +824,7 @@
       See the <strong>User Manual</strong> below for step-by-step instructions.
     </div>
 
+    <!-- Dockerfile -->
     <div class="code-block-wrapper">
       <div class="code-block-header">
         <span class="code-filename">Dockerfile</span>
@@ -800,6 +833,7 @@
       <pre id="dockerfile-output"></pre>
     </div>
 
+    <!-- main.py -->
     <div class="code-block-wrapper">
       <div class="code-block-header">
         <span class="code-filename">main.py</span>
@@ -810,6 +844,9 @@
 
   </div>
 
+  <!-- ===================================================================
+       USER MANUAL SECTION
+  ==================================================================== -->
   <div class="section-label" style="margin-top:60px;">User Manual</div>
 
   <div class="card">
@@ -818,6 +855,7 @@
       <button class="manual-tab" onclick="switchManualTab('bn')">🇧🇩 বাংলা গাইড</button>
     </div>
 
+    <!-- ── ENGLISH MANUAL ── -->
     <div class="manual-content active" id="manual-en">
 
       <div class="notice">
@@ -931,7 +969,10 @@
         they cannot be used to access your account.
       </div>
 
-    </div><div class="manual-content" id="manual-bn">
+    </div><!-- /manual-en -->
+
+    <!-- ── BENGALI MANUAL ── -->
+    <div class="manual-content" id="manual-bn">
       <div class="lang-bn">
 
         <div class="notice">
@@ -951,7 +992,7 @@
               <li>এক ক্যাটাগরির সব গান সিলেক্ট করুন → রাইট ক্লিক করুন → <strong>Compress to .zip</strong> বা আপনার zip সফটওয়্যার ব্যবহার করে zip করুন।</li>
               <li>প্রতিটি .zip ফাইল <a href="https://drive.google.com" target="_blank">Google Drive</a>-এ আপলোড করুন।</li>
               <li>আপলোড করা প্রতিটি .zip-এ রাইট ক্লিক করুন → <strong>Share (শেয়ার)</strong> → অ্যাক্সেস পরিবর্তন করুন <strong>"Anyone with the link"</strong>-এ।</li>
-              <li>শেয়ারযোগ্য লিংক থেকে File ID kopi করুন। এটি দেখতে এরকম:
+              <li>শেয়ারযোগ্য লিংক থেকে File ID কপি করুন। এটি দেখতে এরকম:
                 <br><span class="inline-code" style="font-family:var(--font-mono)!important">https://drive.google.com/file/d/<strong>1jzMA89t34xRHW...</strong>/view</span>
               </li>
             </ul>
@@ -1046,9 +1087,16 @@
         </div>
 
       </div>
-    </div></div></div><footer>
+    </div><!-- /manual-bn -->
+
+  </div><!-- /card -->
+
+</div><!-- /wrapper -->
+
+<!-- ===== FOOTER ===== -->
+<footer>
   <div>
-    <strong style="color:var(--muted);">Fly-AutoDj</strong> — Free Internet Radio Automation Generator<br>
+    <strong style="color:var(--muted);">Fly-AutoDJ</strong> — Free Internet Radio Automation Generator<br>
     Works with Zeno.fm · Hugging Face Spaces · Google Drive · FFmpeg · Icecast<br><br>
     <span style="color:#22223a;">
       Keywords: internet radio automation · free online radio station · 24/7 radio stream · 
@@ -1059,46 +1107,49 @@
 </footer>
 
 
+<!-- ==================================================================
+     JAVASCRIPT — All logic: form building, code generation, copy, tabs
+================================================================== -->
 <script>
 
 /*
  * ══════════════════════════════════════════════════════════════
- * Fly-AutoDj — Internet Radio Automation Generator
- * Author : Jannatun Naeem Tushar
- * URL    : https://flyautodj.vercel.app
+ *  Fly-AutoDJ — Free Internet Radio Automation
+ *  Author : Jannatun Naeem Tushar
+ *  URL    : https://flyautodj.vercel.app
  * ══════════════════════════════════════════════════════════════
  *
- * HOW THIS WEBAPP WORKS (overview)
- * ─────────────────────────────────
- * 1. The user fills in a form: station credentials, music categories
- * (each is a Google Drive zip link), time segments, and audio settings.
+ *  HOW THIS WEBAPP WORKS (overview)
+ *  ─────────────────────────────────
+ *  1. The user fills in a form: station credentials, music categories
+ *     (each is a Google Drive zip link), time segments, and audio settings.
  *
- * 2. On clicking Generate, JavaScript:
- * a. Validates form inputs (required fields, pattern key match, 24-hour
- * coverage with no gaps or overlaps).
- * b. Builds a 24-hour lookup table (HOUR_TO_SEGMENT) mapping each clock
- * hour to its playlist pattern — completely eliminating if/elif chains
- * and all midnight-crossing edge cases.
- * c. Produces two complete, copy-pasteable files:
- * • Dockerfile  — self-contained; installs all dependencies
- * • main.py     — the radio automation engine
+ *  2. On clicking Generate, JavaScript:
+ *       a. Validates form inputs (required fields, pattern key match, 24-hour
+ *          coverage with no gaps or overlaps).
+ *       b. Builds a 24-hour lookup table (HOUR_TO_SEGMENT) mapping each clock
+ *          hour to its playlist pattern — completely eliminating if/elif chains
+ *          and all midnight-crossing edge cases.
+ *       c. Produces two complete, copy-pasteable files:
+ *            • Dockerfile  — self-contained; installs all dependencies
+ *            • main.py     — the radio automation engine
  *
- * 3. The user pastes both files into a Hugging Face Docker Space.
- * The Space downloads music from Google Drive on first run, then
- * streams audio to Zeno.fm 24/7 with crossfade and loudness normalisation.
+ *  3. The user pastes both files into a Hugging Face Docker Space.
+ *     The Space downloads music from Google Drive on first run, then
+ *     streams audio to Zeno.fm 24/7 with crossfade and loudness normalisation.
  *
- * GENERATED main.py ARCHITECTURE
- * ────────────────────────────────
- * Section 1  — Dummy HTTP server  (keeps HF health check happy on port 7860)
- * Section 2  — Imports            (gdown, numpy pre-installed via Dockerfile)
- * Section 3  — Configuration      (station name, Zeno.fm creds, audio settings)
- * Section 4  — Download & Extract (bulletproof: retries + cleanup on failure)
- * Section 5  — Track Loader       (walks category folders, builds shuffle pools)
- * Section 6  — Playlist Patterns  (HOUR_TO_SEGMENT dict + get_current_pattern)
- * Section 7  — Metadata           (pushes artist/title to Zeno.fm widget)
- * Section 8  — Crossfade Engine   (linear PCM blend between tracks)
- * Section 9  — Master FFmpeg      (encodes PCM→MP3, streams to Zeno.fm)
- * Section 10 — Broadcast Loop     (infinite loop: picks song, streams, repeats)
+ *  GENERATED main.py ARCHITECTURE
+ *  ────────────────────────────────
+ *  Section 1  — Dummy HTTP server  (keeps HF health check happy on port 7860)
+ *  Section 2  — Imports            (gdown, numpy pre-installed via Dockerfile)
+ *  Section 3  — Configuration      (station name, Zeno.fm creds, audio settings)
+ *  Section 4  — Download & Extract (bulletproof: retries + cleanup on failure)
+ *  Section 5  — Track Loader       (walks category folders, builds shuffle pools)
+ *  Section 6  — Playlist Patterns  (HOUR_TO_SEGMENT dict + get_current_pattern)
+ *  Section 7  — Metadata           (pushes artist/title to Zeno.fm widget)
+ *  Section 8  — Crossfade Engine   (linear PCM blend between tracks)
+ *  Section 9  — Master FFmpeg      (encodes PCM→MP3, streams to Zeno.fm)
+ *  Section 10 — Broadcast Loop     (infinite loop: picks song, streams, repeats)
  * ══════════════════════════════════════════════════════════════
  */
 
@@ -1593,7 +1644,7 @@ import numpy as np
 
 
 # ===========================================================
-# 3. CONFIGURATION — Generated by Fly-AutoDj
+# 3. CONFIGURATION — Generated by Fly-AutoDJ
 #    Station: ${d.stationName}
 # ===========================================================
 
@@ -1728,7 +1779,7 @@ def get_next_song(category):
 
 ${segConsts}
 
-# Hour-to-segment lookup table — built at code-generation time by Fly-AutoDj.
+# Hour-to-segment lookup table — built at code-generation time by Fly-AutoDJ.
 # Maps every hour of the day (0–23) directly to its playlist pattern and label.
 # This approach is bulletproof for any number of segments and any time range,
 # including midnight-crossing segments (e.g. 22:00 → 02:00).
