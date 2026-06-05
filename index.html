@@ -1863,7 +1863,7 @@ def read_metadata(path):
 def blend(tail_bytes, head_bytes):
     """Linear crossfade between two raw PCM buffers (int16, stereo)."""
     min_len = min(len(tail_bytes), len(head_bytes))
-    min_len -= min_len % 2  # Ensure alignment to 2-byte (int16) boundaries
+    min_len -= min_len % 4  # Ensure alignment to 4-byte boundaries
 
     if min_len == 0:
         return head_bytes
